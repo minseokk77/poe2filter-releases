@@ -1,11 +1,11 @@
 {
-  "version": "v1.8.0",
-  "notes": "v1.8.0: POE2 1.0 정식 출시(Conquerors of Wraeclast) 완벽 대응! NeverSink 1.0.0a 4단계 필터 탑재, 듀얼리스트·섀도우 신규 클래스 및 블러드비알 재화 규칙 추가, 게슈탈트 원칙 기반 모던 UI 전면 개편 및 신규 미니멀 앱 아이콘 적용",
-  "pub_date": "2026-12-13T05:38:00.000Z",
+  "version": "v1.8.1",
+  "notes": "v1.8.1 핫픽스: Windows 자동 업데이트 실행 시 따옴표 이스케이프 오류(\\\" is not recognized) 완전 수정 및 무창 자동 설치·재실행 안정화 (POE2 1.0 정식 출시 필터 & 모던 UI 포함)",
+  "pub_date": "2026-12-13T05:43:00.000Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL3VxV2YwMEVwVVE5SE00dmNWaTRTWUZCZ05CbEZsd0h5N1lhNWZ2RnF5QTVSK0lnMTBrVmFpNFRxdzFvSG94alNlWTVVRlM5S01GWFlOc0ZoNXp6K0EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwMjM4CWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC4wX3g2NC1zZXR1cC5leGUKNXFFdlk2NVFBdUszSWVDMmxpRnJ1enh1Z0hqS3pXRXZJY1hYcmRzd0xNUEhNQys3QTg2dEp3dmF6eklBcVUzRWdPUEY2QWFJamxzTklWMU9TbGdORFE9PQo=",
-      "url": "https://github.com/minseokk77/poe2filter-releases/releases/download/v1.8.0/POE2_AutoFilter_1.8.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL3B5NnJUaDVZVlRyN2VZbTVzVVV1VG5VYnM2TUd3VGloQ3JiZXZ0K3R2Y3Y2MVkwaGVBK1gwWHA5LzVNeWhCUHdKRHlOMUNlcGI1ZTQyRURXMkZTVXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwNTgwCWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC4xX3g2NC1zZXR1cC5leGUKaEViek5GdDJlUzAzMWVzUUlnaWM5ZHMyRDg0N0w3Nnk0K0VOZDFIRExwTTUrNG1ITU5JTUsxN2VxSGY3d1hSdEE3RWpLOEdHb3VTMCthcG8ydnQ3RGc9PQo=",
+      "url": "https://github.com/minseokk77/poe2filter-releases/releases/download/v1.8.1/POE2_AutoFilter_1.8.1_x64-setup.exe"
     }
   }
 }
