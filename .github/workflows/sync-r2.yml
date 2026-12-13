@@ -16,26 +16,33 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
         run: |
+          PUBLIC_URL=$(printf '%s' "$R2_PUBLIC_URL" | tr -d '\r\n ' | sed 's:/*$::')
           TAG=$(gh release view --json tagName -q .tagName)
           EXE_NAME="POE2_AutoFilter_${TAG#v}_x64-setup.exe"
           mkdir -p ./dist
           gh release download "$TAG" -p "$EXE_NAME" -D ./dist
-          jq --arg url "$R2_PUBLIC_URL/$TAG/$EXE_NAME" \
+          jq --arg url "$PUBLIC_URL/$TAG/$EXE_NAME" \
             '.platforms["windows-x86_64"].url = $url' \
             updater.json > ./dist/updater.json
 
       - name: Sync files to R2
         env:
           TAG: ${{ github.event.release.tag_name }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RAW_ACCESS_KEY: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RAW_SECRET_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RAW_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
+          export AWS_ACCESS_KEY_ID=$(printf '%s' "$RAW_ACCESS_KEY" | tr -d '\r\n ')
+          export AWS_SECRET_ACCESS_KEY=$(printf '%s' "$RAW_SECRET_KEY" | tr -d '\r\n ')
+          ACCOUNT_ID=$(printf '%s' "$RAW_ACCOUNT_ID" | tr -d '\r\n ')
+
           if [ -z "$TAG" ]; then
             TAG=$(jq -r .version ./dist/updater.json)
           fi
-          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          ENDPOINT="https://${ACCOUNT_ID}.r2.cloudflarestorage.com"
           aws s3 cp "./dist/POE2_AutoFilter_${TAG#v}_x64-setup.exe" \
             "s3://poe2filter-releases/$TAG/POE2_AutoFilter_${TAG#v}_x64-setup.exe" \
             --endpoint-url "$ENDPOINT"
