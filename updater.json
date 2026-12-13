@@ -1,11 +1,11 @@
 {
-  "version": "v1.8.1",
-  "notes": "v1.8.1 핫픽스: Windows 자동 업데이트 실행 시 따옴표 이스케이프 오류(\\\" is not recognized) 완전 수정 및 무창 자동 설치·재실행 안정화 (POE2 1.0 정식 출시 필터 & 모던 UI 포함)",
-  "pub_date": "2026-12-13T05:43:00.000Z",
+  "version": "v1.8.2",
+  "notes": "v1.8.2: 글로벌 계정 연동 시 다수 캐릭터 선택창 미노출 버그 완전 수정, 모던 원형 토글 스위치 교체 및 계정연동·고급·수동·앱설정 전체 UI 모던 다크 통일, GGG OAuth 1.0 스코프 및 문법 검증 규격 반영",
+  "pub_date": "2026-12-13T06:07:00.000Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL3B5NnJUaDVZVlRyN2VZbTVzVVV1VG5VYnM2TUd3VGloQ3JiZXZ0K3R2Y3Y2MVkwaGVBK1gwWHA5LzVNeWhCUHdKRHlOMUNlcGI1ZTQyRURXMkZTVXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQwNTgwCWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC4xX3g2NC1zZXR1cC5leGUKaEViek5GdDJlUzAzMWVzUUlnaWM5ZHMyRDg0N0w3Nnk0K0VOZDFIRExwTTUrNG1ITU5JTUsxN2VxSGY3d1hSdEE3RWpLOEdHb3VTMCthcG8ydnQ3RGc9PQo=",
-      "url": "https://github.com/minseokk77/poe2filter-releases/releases/download/v1.8.1/POE2_AutoFilter_1.8.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL3JFUGVkancyQTlFUjJZcEZ3N3pXMVpDTjBzMlB0RjNHRk53ZHJjK2locDJxRkJMeDU2YzdPWEJORERsb2ErTDZLTmhTNFpjR2l0TWRMTDFJdVhINVFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQxOTg1CWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC4yX3g2NC1zZXR1cC5leGUKVk9hdVJvMnBkQ0ZqRUFaZHdtVGhtdHAvRU52aXJBQXN3Tit5Y2I3NWVjWDBtSTVLUEYxU1JjYXJLdXRBcmhlUjZKSStaZHlhT1BoSngrcWdiRVArQkE9PQo=",
+      "url": "https://github.com/minseokk77/poe2filter-releases/releases/download/v1.8.2/POE2_AutoFilter_1.8.2_x64-setup.exe"
     }
   }
 }
