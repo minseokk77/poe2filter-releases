@@ -1,0 +1,49 @@
+name: Sync Release to Cloudflare R2
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download latest release exe and rewrite updater.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+        run: |
+          TAG=$(gh release view --json tagName -q .tagName)
+          EXE_NAME="POE2_AutoFilter_${TAG#v}_x64-setup.exe"
+          mkdir -p ./dist
+          gh release download "$TAG" -p "$EXE_NAME" -D ./dist
+          jq --arg url "$R2_PUBLIC_URL/$TAG/$EXE_NAME" \
+            '.platforms["windows-x86_64"].url = $url' \
+            updater.json > ./dist/updater.json
+
+      - name: Upload to Cloudflare R2
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          aws-region: auto
+
+      - name: Sync files to R2
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -z "$TAG" ]; then
+            TAG=$(jq -r .version ./dist/updater.json)
+          fi
+          ENDPOINT="https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          aws s3 cp "./dist/POE2_AutoFilter_${TAG#v}_x64-setup.exe" \
+            "s3://poe2filter-releases/$TAG/POE2_AutoFilter_${TAG#v}_x64-setup.exe" \
+            --endpoint-url "$ENDPOINT"
+          aws s3 cp ./dist/updater.json \
+            "s3://poe2filter-releases/updater.json" \
+            --endpoint-url "$ENDPOINT" \
+            --cache-control "no-cache, max-age=0" \
+            --content-type "application/json"
