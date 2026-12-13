@@ -1,11 +1,11 @@
 {
-  "version": "v1.8.4",
-  "notes": "v1.8.4: 카카오 계정 연동 시 스크래핑 멈춤 및 로그인 서브도메인 리다이렉트 루프 완전 수정, 창 닫힘 시 상태 자동 해제 및 페이지 무관 공식 JSON 캐릭터 추출 강화",
-  "pub_date": "2026-12-13T07:01:00.000Z",
+  "version": "v1.8.5",
+  "notes": "v1.8.5: 카카오 POE2 SPA(poe2.kakaogames.com/my-account/characters) 3중 추출(fetch/XHR 가로채기 + 한글/영문 DOM 스캔 + 창 상단 플로팅 수동 가져오기 바) 완벽 적용",
+  "pub_date": "2026-12-13T07:10:00.000Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL2k0V1NiKytYTThzOENsZnRBYWRoY2ZuWlJjTHR1U0ZUUkdTL2gvZVV3d2Y2bTZMd3ZGMDIwVldDRW9IenRGcGhCQW9sT2NNVE1sYmU0YjJrTjFKNmdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQ1MjQzCWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC40X3g2NC1zZXR1cC5leGUKWjNIRnc3bjJSZS9qbmFqeURwc05xNGoyZEU1SnJHQUk5MjNlRTNZZk1MS3ZHZ1FtMDNaRk93OUZpakZZenN3YmJLY1laRFlycTV5QVN6c1BlWVIyRHc9PQo=",
-      "url": "https://poe2dl.minseok.online/v1.8.4/POE2_AutoFilter_1.8.4_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL2s5eHlXZy9jdGN3eHBFelZzR2VZSWMreGFkT3BwNVR2d2MraEp1Y053a3RMcHYrTUROQ01BNmttRmJzZU11MXBpdG9DMjhGeS9kVDJuNlZteDJjWVFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQ1NzgwCWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC41X3g2NC1zZXR1cC5leGUKWENFQ2VjUi9GNFlHNnBxZUZiYTYxQklEekxZQlcxZmg0ZzhTT3RWczZTakVzaFI0TFRlT2xJSVZza3VLQnZIa24xYngzWkpYanNCNGc5VEM5T2x4Q0E9PQo=",
+      "url": "https://poe2dl.minseok.online/v1.8.5/POE2_AutoFilter_1.8.5_x64-setup.exe"
     }
   }
 }
