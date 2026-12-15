@@ -1,11 +1,11 @@
 {
-  "version": "v1.8.5",
-  "notes": "v1.8.5: 카카오 POE2 SPA(poe2.kakaogames.com/my-account/characters) 3중 추출(fetch/XHR 가로채기 + 한글/영문 DOM 스캔 + 창 상단 플로팅 수동 가져오기 바) 완벽 적용",
-  "pub_date": "2026-12-13T07:10:00.000Z",
+  "version": "v1.8.6",
+  "notes": "v1.8.6: 필터 룰 토글 탭에 '일반 아이템(흰템) 드랍 표시' 패치 토글 추가 (크래프팅·찬스용 Normal 등급 장비 엄격도 무관 강제 표시 지원)",
+  "pub_date": "2026-12-15T13:43:00.000Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL2s5eHlXZy9jdGN3eHBFelZzR2VZSWMreGFkT3BwNVR2d2MraEp1Y053a3RMcHYrTUROQ01BNmttRmJzZU11MXBpdG9DMjhGeS9kVDJuNlZteDJjWVFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTQ1NzgwCWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC41X3g2NC1zZXR1cC5leGUKWENFQ2VjUi9GNFlHNnBxZUZiYTYxQklEekxZQlcxZmg0ZzhTT3RWczZTakVzaFI0TFRlT2xJSVZza3VLQnZIa24xYngzWkpYanNCNGc5VEM5T2x4Q0E9PQo=",
-      "url": "https://poe2dl.minseok.online/v1.8.5/POE2_AutoFilter_1.8.5_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL2dLSDR1TC9TV3FkYWlNcThlcDEwNFlvV2VYTE8yT2RsUW81T3k3ejYzdUJCS0czMitiTzFIUk1JWDlycUlsTWJZaWFJa1JUVmRUN3hnZWF5ZkZ6Q2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQyMTU5CWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC42X3g2NC1zZXR1cC5leGUKRGJvVERFL29pbjVjd0lFdWlIRmV1Wk14KzJrRVJPNk1ickh4cGNtVW5UN0VMcU9YVVhsZ3BtWEUzNDR5RkM0ZGtXbGdsZU1aSExJa3hVc0c2S2lEQnc9PQo=",
+      "url": "https://poe2dl.minseok.online/v1.8.6/POE2_AutoFilter_1.8.6_x64-setup.exe"
     }
   }
 }
