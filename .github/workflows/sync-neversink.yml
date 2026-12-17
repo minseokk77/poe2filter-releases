@@ -1,0 +1,110 @@
+name: Sync NeverSink PoE2 Data to Cloudflare R2
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync-neversink:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch latest NeverSink PoE2 filters and build filter_meta.json
+        run: |
+          set -euo pipefail
+          mkdir -p ./data
+          TAG=$(curl -fsSL https://api.github.com/repos/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/latest | jq -r .tag_name)
+          echo "Latest NeverSink tag: $TAG"
+          BASE="https://raw.githubusercontent.com/NeverSinkDev/NeverSink-Filter-for-PoE2/${TAG}"
+
+          curl -fsSL "${BASE}/NeverSink's%20filter%202%20-%201-REGULAR.filter" -o ./data/regular.filter
+          curl -fsSL "${BASE}/NeverSink's%20filter%202%20-%203-STRICT.filter" -o ./data/strict.filter
+          curl -fsSL "${BASE}/NeverSink's%20filter%202%20-%204-VERY-STRICT.filter" -o ./data/very_strict.filter
+          curl -fsSL "${BASE}/NeverSink's%20filter%202%20-%205-UBER-STRICT.filter" -o ./data/uber_strict.filter
+
+          python3 - "$TAG" <<'PY'
+          import json, re, sys
+          from datetime import datetime, timezone
+
+          tag = sys.argv[1]
+          with open('./data/regular.filter', 'r', encoding='utf-8', errors='replace') as f:
+              lines = f.readlines()
+
+          valid_classes = set()
+          valid_base_types = set()
+          league_high = []
+          league_mid = []
+
+          in_xeno_a = False
+          in_xeno_bc = False
+
+          for raw in lines:
+              line = raw.strip()
+              if line.startswith('Show') and '$type->xenotiering' in line:
+                  in_xeno_a = '$tier->a' in line or '$tier->s' in line
+                  in_xeno_bc = '$tier->b' in line or '$tier->c' in line
+                  continue
+              elif line.startswith(('Show', 'Hide', '#Show', '#Hide')):
+                  in_xeno_a = False
+                  in_xeno_bc = False
+
+              if line.startswith('#'):
+                  continue
+
+              if re.match(r'^Class\b', line):
+                  for m in re.findall(r'"([^"]+)"', line):
+                      valid_classes.add(m)
+              elif re.match(r'^BaseType\b', line):
+                  tokens = re.findall(r'"([^"]+)"', line)
+                  for t in tokens:
+                      valid_base_types.add(t)
+                  if in_xeno_a:
+                      for t in tokens:
+                          if t not in league_high:
+                              league_high.append(t)
+                  elif in_xeno_bc:
+                      for t in tokens:
+                          if t not in league_mid:
+                              league_mid.append(t)
+
+          meta = {
+              "neversink_version": tag,
+              "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "valid_classes": sorted(valid_classes),
+              "valid_base_types": sorted(valid_base_types),
+              "league_high_tier_bases": league_high,
+              "league_mid_tier_bases": league_mid
+          }
+
+          with open('./data/filter_meta.json', 'w', encoding='utf-8') as out:
+              json.dump(meta, out, ensure_ascii=False, indent=2)
+
+          print(f"Generated filter_meta.json: classes={len(valid_classes)}, bases={len(valid_base_types)}, high={len(league_high)}, mid={len(league_mid)}")
+          PY
+
+      - name: Upload filter data to Cloudflare R2
+        env:
+          RAW_ACCESS_KEY: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RAW_SECRET_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RAW_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          set -euo pipefail
+          export AWS_ACCESS_KEY_ID=$(printf '%s' "$RAW_ACCESS_KEY" | tr -d '\r\n ')
+          export AWS_SECRET_ACCESS_KEY=$(printf '%s' "$RAW_SECRET_KEY" | tr -d '\r\n ')
+          ACCOUNT_ID=$(printf '%s' "$RAW_ACCOUNT_ID" | tr -d '\r\n ')
+          ENDPOINT="https://${ACCOUNT_ID}.r2.cloudflarestorage.com"
+
+          for f in regular.filter strict.filter very_strict.filter uber_strict.filter; do
+            aws s3 cp "./data/$f" "s3://poe2filter-releases/data/$f" \
+              --endpoint-url "$ENDPOINT" \
+              --cache-control "no-cache, max-age=0" \
+              --content-type "text/plain; charset=utf-8"
+          done
+
+          aws s3 cp ./data/filter_meta.json "s3://poe2filter-releases/data/filter_meta.json" \
+            --endpoint-url "$ENDPOINT" \
+            --cache-control "no-cache, max-age=0" \
+            --content-type "application/json; charset=utf-8"
