@@ -1,11 +1,11 @@
 {
-  "version": "v1.8.7",
-  "notes": "v1.8.7 긴급 핫픽스: POE2 1.0.1 패치 화폐 이름 변경 대응 (Crimson Copper/Leather/Silver -> Sanguar Oil/Resin/Thread) 및 NeverSink 1.0.1a 4단계 필터 전면 업데이트",
-  "pub_date": "2026-12-17T11:17:00.000Z",
+  "version": "v1.9.0",
+  "notes": "v1.9.0 업데이트: 필터 자기개선(Self-Healing) 시스템 도입 — 6시간 주기 최신 NeverSink 데이터 자동 동기화(R2), 필터 저장 전 무효 항목 자동 정화, Client.txt 인게임 필터 오류 실시간 감지·격리·자동 복구 및 설정 UI 추가",
+  "pub_date": "2026-12-17T14:35:00.000Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSTJsbXZoVEJZL2x2cXd5c1VqdlhqcTBQVkZ0dVkxc0tEOS9yVStITUJSeU9EZVRPZ3JLY29nUkluR29DanNSNlU5QzIreDdpNVUwblN0Q2Ezb2JGK2lpdEtSMGQzZUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTA2MTk3CWZpbGU6UE9FMl9BdXRvRmlsdGVyXzEuOC43X3g2NC1zZXR1cC5leGUKemhwNmlGN05LNFZWQTgweEVoTVRhRXdPdkFwem9CNXZLTUU0YWpPeWgxek5Yb2ErSWVTbkdoQ0toR0ZSZEVGeVhENEFEYnFWTU1qK1p1Z1MvbE5QQWc9PQo=",
-      "url": "https://poe2dl.minseok.online/v1.8.7/POE2_AutoFilter_1.8.7_x64-setup.exe"
+      "signature": "",
+      "url": "https://poe2dl.minseok.online/v1.9.0/POE2_AutoFilter_1.9.0_x64-setup.exe"
     }
   }
 }
